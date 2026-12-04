@@ -152,6 +152,8 @@ android {
         testApplicationId = "com.ichi2.anki.tests"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "com.ichi2.testutils.NewCollectionPathTestRunner"
+        ndk { abiFilters += "arm64-v8a" }
+        resourceConfigurations += "en"
 
         // GA4 Measurement Protocol api_secret. Sourced from `local.properties`
         // (ANALYTICS_API_KEY) or the ANALYTICS_API_KEY env var; falls back to
