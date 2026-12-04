@@ -874,9 +874,20 @@ open class DeckPicker :
 
         fun onOptionsMenuUpdated(unused: OptionsMenuState) = invalidateOptionsMenu()
 
-        fun onStudiedTodayChanged(studiedToday: String) {
-            deckPickerBinding.reviewSummaryTextView.text = studiedToday
-        }
+       fun onStudiedTodayChanged(studiedToday: String) {
+    val prefs = getSharedPreferences("streak_prefs", MODE_PRIVATE)
+    val today = java.time.LocalDate.now().toString()
+    val lastDate = prefs.getString("last_date", "")
+    var streak = prefs.getInt("streak", 0)
+
+    if (lastDate != today) {
+        val yesterday = java.time.LocalDate.now().minusDays(1).toString()
+        streak = if (lastDate == yesterday) streak + 1 else 1
+        prefs.edit().putString("last_date", today).putInt("streak", streak).apply()
+    }
+
+    deckPickerBinding.reviewSummaryTextView.text = "🔥 $streak Day Streak • $studiedToday"
+}
 
         fun onCollectionStatusChanged(isInInitialState: Boolean) {
             // no summary line in the initial state: the FAB rests unraised
@@ -927,8 +938,7 @@ open class DeckPicker :
                 return
             }
 
-            supportActionBar?.apply {
-                subtitle = if (dueCount == 0) null else resources.getQuantityString(CommonPlurals.widget_cards_due, dueCount, dueCount)
+            supportActionBar?.subtitle = "🔥 ${getSharedPreferences("streak_prefs", MODE_PRIVATE).getInt("streak", 1)} Day Streak"
                 val toolbar = findViewById<Toolbar>(R.id.toolbar)
                 TooltipCompat.setTooltipText(toolbar, toolbar.subtitle)
             }
