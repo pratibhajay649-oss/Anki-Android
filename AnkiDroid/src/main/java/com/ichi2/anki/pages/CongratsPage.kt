@@ -219,9 +219,6 @@ class CongratsViewModel :
         launchCatchingIO {
             // https://github.com/ankitects/anki/blob/acaeee91fa853e4a7a78dcddbb832d009ec3529a/qt/aqt/overview.py#L154
             val congratsInfo = withCol { sched.congratulationsInfo() }
-// 2nd jagah - Streak popup on finish
-            val streakPrefs = getSharedPreferences("streak_prefs", MODE_PRIVATE)
-            val streak = streakPrefs.getInt("streak", 1)
 showSnackbar("🔥 $streak Day Streak! Kal bhi aana, streak mat todna!")
             if (congratsInfo.haveSchedBuried && congratsInfo.haveUserBuried) {
                 unburyState.emit(UnburyState.SelectMode)
