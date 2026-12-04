@@ -152,7 +152,6 @@ android {
         testApplicationId = "com.ichi2.anki.tests"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "com.ichi2.testutils.NewCollectionPathTestRunner"
-        ndk { abiFilters += "arm64-v8a" }
         resourceConfigurations += "en"
 
         // GA4 Measurement Protocol api_secret. Sourced from `local.properties`
@@ -689,10 +688,9 @@ tasks.register("assertNonzeroAndroidTests") {
 }
 afterEvaluate {
     val connectedTest =
-        tasks
-            .named<com.android.build.gradle.internal.tasks.DeviceProviderInstrumentTestTask>(
-                "connectedPlay${androidTestVariantName}AndroidTest",
-            ).get()
+        tasks.findByName("connectedPlay${androidTestVariantName}AndroidTest")
+            as? com.android.build.gradle.internal.tasks.DeviceProviderInstrumentTestTask
+            ?: return@afterEvaluate
     // Keep the preflight device set in lockstep with AGP's connected-test selection. The nested
     // properties include task --serial and connectedCheck --serial after Gradle parses command-line
     // task options; AGP applies the same precedence in getTargetSerials().
